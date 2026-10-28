@@ -1,0 +1,22 @@
+{
+  "name": "academic-study-tracker-rdbms",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Academic Study Tracker (MySQL RDBMS Edition) - Full Stack University Companion",
+  "author": "MD Sheik Rafiwol Karim Rafi & Merajun Tahera",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/1rafi3/Academic-Study-Tracker-RDBMS-.git"
+  },
+  "scripts": {
+    "dev": "npm --prefix client run dev",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "server": "npm --prefix server run dev",
+    "client": "npm --prefix client run dev",
+    "build:server": "npm --prefix server run build",
+    "build:client": "npm --prefix client run build",
+    "test:server": "npm --prefix server test"
+  }
+}

@@ -1,0 +1,59 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Testing & Coverage
+coverage/
+
+# Production / Build output
+dist/
+build/
+*.tsbuildinfo
+
+# Environment Variables & Secrets (never commit real credentials)
+.env
+.env.*
+!.env.example
+!client/.env.example
+!server/.env.example
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Uploaded local study resources (user PDFs/images stay private)
+uploads/
+server/uploads/*
+!server/uploads/.gitkeep
+
+# Video production studios, intermediate scripts, and oversize media
+demo_video_studio/
+saas_showcase_studio/
+*.mp4
+*.webm
+*.wav
+!demo/Academic_Tracker_Showcase.mp4
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Local viva / presentation guides & internal AI assistant context docs
+database_docs/MANUAL_MYSQL_VIVA_GUIDE.md
+database_docs/PRESENTATION_AND_SCREENSHOT_GUIDE.md
+PROJECT_DOCUMENTATION.md
+PROJECT_CONTEXT.md
+SERVER_DOCUMENTATION.md
+CLIENT_DOCUMENTATION.md
+AGENTS.md
