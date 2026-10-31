@@ -1,0 +1,46 @@
+{
+  "name": "academic-tracker-server",
+  "version": "1.0.0",
+  "description": "Backend API for Academic Study Tracker",
+  "type": "module",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "test": "vitest run src/__tests__",
+    "prisma:generate": "prisma generate",
+    "prisma:push": "prisma db push"
+  },
+  "keywords": [
+    "academic",
+    "tracker",
+    "express",
+    "typescript",
+    "prisma",
+    "mysql",
+    "rdbms"
+  ],
+  "author": "MD Sheik Rafiwol Karim Rafi & Merajun Tahera",
+  "license": "MIT",
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "@types/multer": "^2.3.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "multer": "^2.5.0",
+    "node-appwrite": "^28.0.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.13.4",
+    "@types/supertest": "^7.2.1",
+    "prisma": "^6.19.3",
+    "supertest": "^7.2.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "vitest": "^4.1.11"
+  }
+}

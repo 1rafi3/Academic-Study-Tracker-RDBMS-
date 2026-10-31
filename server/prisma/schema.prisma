@@ -1,0 +1,317 @@
+// ==============================================================================
+// ACADEMIC STUDY TRACKER — PRISMA ORM SCHEMA (MYSQL / MARIADB RDBMS)
+// Matches database_docs/schema.sql table-for-table and constraint-for-constraint.
+// ==============================================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Term {
+  Fall
+  Spring
+  Summer
+  Winter
+  Other
+}
+
+enum DayOfWeek {
+  Sunday
+  Monday
+  Tuesday
+  Wednesday
+  Thursday
+  Friday
+  Saturday
+}
+
+enum ScheduleType {
+  Lecture
+  Lab
+  Tutorial
+  Seminar
+  Other
+}
+
+enum ClassStatus {
+  scheduled
+  cancelled
+  holiday
+}
+
+enum AttendanceStatus {
+  unmarked
+  attended
+  missed
+}
+
+enum EventType {
+  Quiz
+  Class_Test         @map("Class Test")
+  Assignment
+  Viva
+  Final_Exam         @map("Final Exam")
+  Presentation
+  Project_Submission @map("Project Submission")
+  Other
+}
+
+enum ResourceCategory {
+  Combined_Notes    @map("Combined Notes")
+  Question_Bank     @map("Question Bank")
+  Lecture_Slides    @map("Lecture Slides")
+  Formula_Sheet     @map("Formula Sheet")
+  Lab_Manual        @map("Lab Manual")
+  Handwritten_Image @map("Handwritten Image")
+  Other
+}
+
+enum StorageProvider {
+  local
+  google_drive
+  external_link
+}
+
+model User {
+  id           String   @id @default(uuid()) @db.VarChar(36)
+  email        String   @unique @db.VarChar(255)
+  name         String   @default("") @db.VarChar(150)
+  passwordHash String?  @map("password_hash") @db.VarChar(255)
+  createdAt    DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.DateTime(3)
+
+  semesters            Semester[]
+  courses              Course[]
+  classInstances       ClassInstance[]
+  academicEvents       AcademicEvent[]
+  assessmentStructures CourseAssessmentStructure[]
+  studyResources       StudyResource[]
+
+  @@map("users")
+}
+
+model Semester {
+  id         String   @id @default(uuid()) @db.VarChar(36)
+  userId     String?  @map("user_id") @db.VarChar(36)
+  name       String   @db.VarChar(100)
+  year       Int
+  term       Term
+  startDate  DateTime @map("start_date") @db.Date
+  endDate    DateTime @map("end_date") @db.Date
+  isActive   Boolean  @default(false) @map("is_active")
+  isArchived Boolean  @default(false) @map("is_archived")
+  createdAt  DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt  DateTime @updatedAt @map("updated_at") @db.DateTime(3)
+
+  user                 User?                       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  courses              Course[]
+  classInstances       ClassInstance[]
+  academicEvents       AcademicEvent[]
+  assessmentStructures CourseAssessmentStructure[]
+  studyResources       StudyResource[]
+
+  @@index([userId], name: "idx_semesters_user")
+  @@index([userId, isActive], name: "idx_semesters_active")
+  @@map("semesters")
+}
+
+model Course {
+  id          String   @id @default(uuid()) @db.VarChar(36)
+  userId      String?  @map("user_id") @db.VarChar(36)
+  semesterId  String   @map("semester_id") @db.VarChar(36)
+  courseCode  String   @default("") @map("course_code") @db.VarChar(20)
+  courseName  String   @map("course_name") @db.VarChar(200)
+  credit      Decimal  @default(3.0) @db.Decimal(3, 1)
+  instructor  String   @default("") @db.VarChar(150)
+  description String?  @db.Text
+  color       String   @default("#6366f1") @db.VarChar(20)
+  isArchived  Boolean  @default(false) @map("is_archived")
+  createdAt   DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.DateTime(3)
+
+  user                User?                      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  semester            Semester                   @relation(fields: [semesterId], references: [id], onDelete: Cascade)
+  schedules           CourseSchedule[]
+  classInstances      ClassInstance[]
+  academicEvents      AcademicEvent[]
+  assessmentStructure CourseAssessmentStructure?
+  studyResources      StudyResource[]
+
+  @@unique([semesterId, courseCode], name: "uq_course_code_per_semester")
+  @@index([semesterId], name: "idx_courses_semester")
+  @@index([userId], name: "idx_courses_user")
+  @@map("courses")
+}
+
+model CourseSchedule {
+  id        String       @id @default(uuid()) @db.VarChar(36)
+  courseId  String       @map("course_id") @db.VarChar(36)
+  dayOfWeek DayOfWeek    @map("day_of_week")
+  startTime String       @map("start_time") @db.VarChar(8)
+  endTime   String       @map("end_time") @db.VarChar(8)
+  room      String       @default("") @db.VarChar(50)
+  type      ScheduleType @default(Lecture)
+  createdAt DateTime     @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt DateTime     @updatedAt @map("updated_at") @db.DateTime(3)
+
+  course         Course          @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  classInstances ClassInstance[]
+
+  @@index([courseId], name: "idx_schedules_course")
+  @@index([dayOfWeek], name: "idx_schedules_day")
+  @@map("course_schedules")
+}
+
+model ClassInstance {
+  id                 String           @id @default(uuid()) @db.VarChar(36)
+  userId             String?          @map("user_id") @db.VarChar(36)
+  courseId           String           @map("course_id") @db.VarChar(36)
+  semesterId         String           @map("semester_id") @db.VarChar(36)
+  scheduleId         String?          @map("schedule_id") @db.VarChar(36)
+  date               DateTime         @db.Date
+  dateString         String           @map("date_string") @db.VarChar(10)
+  dayOfWeek          DayOfWeek        @map("day_of_week")
+  startTime          String           @map("start_time") @db.VarChar(8)
+  endTime            String           @map("end_time") @db.VarChar(8)
+  room               String           @default("") @db.VarChar(50)
+  type               ScheduleType     @default(Lecture)
+  status             ClassStatus      @default(scheduled)
+  cancellationReason String           @default("") @map("cancellation_reason") @db.VarChar(255)
+  holidayName        String           @default("") @map("holiday_name") @db.VarChar(150)
+  attendanceStatus   AttendanceStatus @default(unmarked) @map("attendance_status")
+  topic              String           @default("") @db.VarChar(255)
+  notes              String?          @db.MediumText
+  hasHomework        Boolean          @default(false) @map("has_homework")
+  homeworkDetails    String?          @map("homework_details") @db.Text
+  createdAt          DateTime         @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt          DateTime         @updatedAt @map("updated_at") @db.DateTime(3)
+
+  user     User?           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course   Course          @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  semester Semester        @relation(fields: [semesterId], references: [id], onDelete: Cascade)
+  schedule CourseSchedule? @relation(fields: [scheduleId], references: [id], onDelete: SetNull)
+
+  @@unique([courseId, date, startTime], name: "uq_class_course_datetime")
+  @@index([semesterId, date], name: "idx_classes_lookup")
+  @@index([courseId, attendanceStatus], name: "idx_classes_attendance")
+  @@index([courseId, status], name: "idx_classes_status")
+  @@index([userId, date], name: "idx_classes_user_date")
+  @@map("class_instances")
+}
+
+model AcademicEvent {
+  id            String    @id @default(uuid()) @db.VarChar(36)
+  userId        String?   @map("user_id") @db.VarChar(36)
+  semesterId    String    @map("semester_id") @db.VarChar(36)
+  courseId      String?   @map("course_id") @db.VarChar(36)
+  title         String    @db.VarChar(200)
+  eventType     EventType @map("event_type")
+  date          DateTime  @db.Date
+  dateString    String    @map("date_string") @db.VarChar(10)
+  endDate       DateTime? @map("end_date") @db.Date
+  endDateString String?   @map("end_date_string") @db.VarChar(10)
+  startTime     String    @default("") @map("start_time") @db.VarChar(8)
+  endTime       String    @default("") @map("end_time") @db.VarChar(8)
+  room          String    @default("") @db.VarChar(50)
+  description   String?   @db.Text
+  obtainedMarks Decimal?  @map("obtained_marks") @db.Decimal(6, 2)
+  fullMarks     Decimal?  @map("full_marks") @db.Decimal(6, 2)
+  personalNotes String?   @map("personal_notes") @db.MediumText
+  isCompleted   Boolean   @default(false) @map("is_completed")
+  createdAt     DateTime  @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt     DateTime  @updatedAt @map("updated_at") @db.DateTime(3)
+
+  user     User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  semester Semester @relation(fields: [semesterId], references: [id], onDelete: Cascade)
+  course   Course?  @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@index([semesterId, date], name: "idx_events_semester_date")
+  @@index([courseId, date], name: "idx_events_course_date")
+  @@index([courseId, isCompleted], name: "idx_events_completed")
+  @@index([userId], name: "idx_events_user")
+  @@map("academic_events")
+}
+
+model CourseAssessmentStructure {
+  id         String   @id @default(uuid()) @db.VarChar(36)
+  userId     String?  @map("user_id") @db.VarChar(36)
+  courseId   String   @unique @map("course_id") @db.VarChar(36)
+  semesterId String   @map("semester_id") @db.VarChar(36)
+  createdAt  DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt  DateTime @updatedAt @map("updated_at") @db.DateTime(3)
+
+  user       User?                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course     Course                @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  semester   Semester              @relation(fields: [semesterId], references: [id], onDelete: Cascade)
+  components AssessmentComponent[]
+
+  @@index([userId, semesterId], name: "idx_assess_user_semester")
+  @@map("course_assessment_structures")
+}
+
+model AssessmentComponent {
+  id             String   @id @default(uuid()) @db.VarChar(36)
+  structureId    String   @map("structure_id") @db.VarChar(36)
+  name           String   @db.VarChar(150)
+  allocatedMarks Decimal  @map("allocated_marks") @db.Decimal(6, 2)
+  isOptional     Boolean  @default(false) @map("is_optional")
+  order          Int      @default(0) @map("sort_order")
+  createdAt      DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.DateTime(3)
+
+  structure CourseAssessmentStructure @relation(fields: [structureId], references: [id], onDelete: Cascade)
+
+  @@index([structureId, order], name: "idx_components_structure")
+  @@map("assessment_components")
+}
+
+model StudyResource {
+  id              String           @id @default(uuid()) @db.VarChar(36)
+  userId          String?          @map("user_id") @db.VarChar(36)
+  semesterId      String?          @map("semester_id") @db.VarChar(36)
+  courseId        String?          @map("course_id") @db.VarChar(36)
+  title           String           @db.VarChar(200)
+  category        ResourceCategory @default(Combined_Notes)
+  storageProvider StorageProvider  @default(local) @map("storage_provider")
+  fileName        String           @default("") @map("file_name") @db.VarChar(255)
+  mimeType        String           @default("") @map("mime_type") @db.VarChar(120)
+  fileSize        Int              @default(0) @map("file_size")
+  storagePath     String           @default("") @map("storage_path") @db.VarChar(500)
+  driveFileId     String?          @map("drive_file_id") @db.VarChar(200)
+  externalUrl     String?          @map("external_url") @db.VarChar(1000)
+  sharedBy        String           @default("") @map("shared_by") @db.VarChar(150)
+  description     String?          @db.Text
+  isPinned        Boolean          @default(false) @map("is_pinned")
+  createdAt       DateTime         @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt       DateTime         @updatedAt @map("updated_at") @db.DateTime(3)
+
+  user     User?     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  semester Semester? @relation(fields: [semesterId], references: [id], onDelete: Cascade)
+  course   Course?   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@index([userId, courseId], name: "idx_resources_user_course")
+  @@index([semesterId, isPinned], name: "idx_resources_semester")
+  @@index([userId, category], name: "idx_resources_category")
+  @@map("study_resources")
+}
+
+model MigrationLog {
+  id                     String   @id @default(uuid()) @db.VarChar(36)
+  migrationKey           String   @unique @map("migration_key") @db.VarChar(100)
+  claimedBy              String   @map("claimed_by") @db.VarChar(36)
+  claimedAt              DateTime @default(now()) @map("claimed_at") @db.DateTime(3)
+  semestersMigrated      Int      @default(0) @map("semesters_migrated")
+  coursesMigrated        Int      @default(0) @map("courses_migrated")
+  classInstancesMigrated Int      @default(0) @map("class_instances_migrated")
+  academicEventsMigrated Int      @default(0) @map("academic_events_migrated")
+  totalMigrated          Int      @default(0) @map("total_migrated")
+  createdAt              DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt              DateTime @updatedAt @map("updated_at") @db.DateTime(3)
+
+  @@map("migration_logs")
+}
