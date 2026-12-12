@@ -92,7 +92,7 @@ npm --prefix server test
 
 ## Authors & Team Division (`CSE 224 — Database Management System`)
 
-**Course Instructor:** Srabonti Chowdhury, Lecturer, Dept. of CSE, Metropolitan University, Sylhet
+**Course Instructor:** Shrabanti Chowdhury, Senior Lecturer, Dept. of CSE, Metropolitan University, Sylhet
 
 | Team Member | Student ID | Database & Backend Responsibilities | Frontend & UI/UX Responsibilities |
 |---|---|---|---|
