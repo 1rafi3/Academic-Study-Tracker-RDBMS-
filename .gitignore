@@ -30,9 +30,11 @@ uploads/
 server/uploads/*
 !server/uploads/.gitkeep
 
-# Video production studios, intermediate scripts, and oversize media
+# Video production studios, presentation build artifacts, and oversize media
 demo_video_studio/
 saas_showcase_studio/
+video-production/
+presentation-deliverables/
 *.mp4
 *.webm
 *.wav
