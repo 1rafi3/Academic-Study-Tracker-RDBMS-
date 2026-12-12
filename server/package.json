@@ -7,10 +7,14 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
+    "build:prod": "prisma generate && tsc",
+    "postinstall": "prisma generate",
     "start": "node dist/server.js",
+    "start:prod": "npx prisma db push --skip-generate && node dist/server.js",
     "test": "vitest run src/__tests__",
     "prisma:generate": "prisma generate",
-    "prisma:push": "prisma db push"
+    "prisma:push": "prisma db push",
+    "seed:demo": "tsx src/scripts/seedDemo.ts"
   },
   "keywords": [
     "academic",

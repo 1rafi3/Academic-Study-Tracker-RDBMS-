@@ -10,6 +10,7 @@ dotenv.config();
 
 import express, { Express } from 'express';
 import cors from 'cors';
+import fs from 'fs';
 import healthRoutes from './routes/health.routes.js';
 import semesterRoutes from './routes/semester.routes.js';
 import courseRoutes from './routes/course.routes.js';
@@ -24,21 +25,39 @@ import authRoutes from './routes/auth.routes.js';
 import { requireAuth } from './middleware/auth.middleware.js';
 
 const app: Express = express();
+app.set('trust proxy', 1);
 
 // Middleware
-const clientUrls = process.env.CLIENT_URL ? process.env.CLIENT_URL.split(',').map((u) => u.trim()) : [];
+const normalizeOrigin = (raw: string): string => raw.trim().replace(/\/+$/, '');
+const clientUrls = process.env.CLIENT_URL
+  ? process.env.CLIENT_URL.split(',').map(normalizeOrigin).filter(Boolean)
+  : [];
 const allowedOrigins = [
   ...clientUrls,
   'http://localhost:5173',
+  'http://localhost:5174',
   'http://localhost:3000',
   'http://127.0.0.1:5173',
+  'http://127.0.0.1:5174',
 ];
+
+const isOriginAllowed = (origin: string): boolean => {
+  const normalized = normalizeOrigin(origin);
+  if (allowedOrigins.includes(normalized)) {
+    return true;
+  }
+  return clientUrls.some((pattern) => {
+    if (!pattern.includes('*')) return false;
+    const escaped = pattern.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '[^.]+');
+    return new RegExp(`^${escaped}$`, 'i').test(normalized);
+  });
+};
 
 app.use(
   cors({
     origin: (origin, callback) => {
-      // Allow requests with no origin (mobile apps, curl, server-to-server)
-      if (!origin || allowedOrigins.includes(origin)) {
+      // Allow requests with no origin (mobile apps, curl, same-origin, server-to-server)
+      if (!origin || isOriginAllowed(origin)) {
         return callback(null, true);
       }
       if (process.env.NODE_ENV !== 'production') {
@@ -67,13 +86,44 @@ app.use('/api/resources', requireAuth, resourceRoutes);
 app.use('/api/analytics', requireAuth, analyticsRoutes);
 app.use('/api/backup', requireAuth, backupRoutes);
 
-// Root fallback
-app.get('/', (req, res) => {
-  res.json({
-    message: 'Academic Study Tracker API Root',
-    healthCheck: '/api/health',
+// Optional single-server SPA hosting when client/dist is built and SERVE_CLIENT is enabled
+const resolveClientDistDir = (): string | null => {
+  const candidates = [
+    path.resolve(__dirname, '../../client/dist'),
+    path.resolve(__dirname, '../../../client/dist'),
+    path.resolve(process.cwd(), '../client/dist'),
+  ];
+  for (const dir of candidates) {
+    if (fs.existsSync(path.join(dir, 'index.html'))) {
+      return dir;
+    }
+  }
+  return null;
+};
+
+const clientDistDir = resolveClientDistDir();
+const shouldServeClient =
+  Boolean(clientDistDir) &&
+  (process.env.SERVE_CLIENT === 'true' ||
+    (process.env.NODE_ENV === 'production' && process.env.SERVE_CLIENT !== 'false'));
+
+if (shouldServeClient && clientDistDir) {
+  app.use(express.static(clientDistDir, { index: false }));
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api')) {
+      return next();
+    }
+    res.sendFile(path.join(clientDistDir, 'index.html'));
   });
-});
+} else {
+  // Root fallback (split API deployment / dev mode)
+  app.get('/', (req, res) => {
+    res.json({
+      message: 'Academic Study Tracker API Root',
+      healthCheck: '/api/health',
+    });
+  });
+}
 
 // Global error handler for body-parser and general errors
 app.use((err: any, req: express.Request, res: express.Response, next: express.NextFunction) => {

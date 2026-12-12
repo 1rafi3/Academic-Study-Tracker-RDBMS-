@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: academic-tracker-rdbms-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install && npm run build:prod
+    startCommand: npm run start:prod
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: AUTO_SEED_DEMO
+        value: "true"
+      - key: SERVE_CLIENT
+        value: "false"
+      - key: DATABASE_URL
+        sync: false
+      - key: CLIENT_URL
+        sync: false
+      - key: AUTH_TOKEN_SECRET
+        generateValue: true
+      - key: LEGACY_MIGRATION_SECRET
+        generateValue: true

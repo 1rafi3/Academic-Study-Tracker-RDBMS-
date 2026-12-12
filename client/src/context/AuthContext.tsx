@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect, useCallback } fr
 import type { AppwriteUser, AppwriteSession, AuthContextType } from '../types/auth.js';
 import {
   getCurrentUser,
+  isAppwriteConfigured,
   login as appwriteLogin,
   register as appwriteRegister,
   logout as appwriteLogout,
@@ -40,6 +41,25 @@ async function authenticateWithLocalMySQL(
   const payload = (await response.json()) as LocalLoginResponse;
   if (!response.ok || !payload.success || !payload.data) {
     throw new Error(payload.message || 'Invalid email or password.');
+  }
+
+  return payload.data;
+}
+
+async function registerWithLocalMySQL(
+  email: string,
+  password: string,
+  name?: string
+): Promise<{ token: string; user: AppwriteUser }> {
+  const response = await fetch(`${API_BASE}/auth/local-register`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password, name }),
+  });
+
+  const payload = (await response.json()) as LocalLoginResponse;
+  if (!response.ok || !payload.success || !payload.data) {
+    throw new Error(payload.message || 'Registration failed. Please try again.');
   }
 
   return payload.data;
@@ -119,7 +139,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     async (email: string, password: string): Promise<AppwriteSession> => {
       clearAuthNotification();
 
-      // 1. Check local MySQL RDBMS user accounts first
+      // 1. Check MySQL RDBMS user accounts first
+      let localAuthError: unknown = null;
       try {
         const { token, user: localUser } = await authenticateWithLocalMySQL(email, password);
         const userObj: AppwriteUser = { ...localUser, authProvider: 'mysql-rdbms' };
@@ -129,11 +150,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           $id: token.slice(0, 24),
           userId: userObj.$id,
         } as AppwriteSession;
-      } catch {
-        // Fall through to Appwrite Cloud authentication
+      } catch (err: unknown) {
+        localAuthError = err;
       }
 
-      // 2. Fallback to Appwrite Cloud login
+      // 2. Fallback to Appwrite Cloud only if explicitly configured
+      if (!isAppwriteConfigured()) {
+        throw localAuthError instanceof Error
+          ? localAuthError
+          : new Error('Invalid email or password.');
+      }
+
       clearCachedToken();
       const session = await appwriteLogin(email, password);
       const currentUser = await getCurrentUser();
@@ -147,6 +174,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     async (email: string, password: string, name?: string): Promise<AppwriteUser> => {
       clearAuthNotification();
       clearCachedToken();
+
+      // Register directly in MySQL RDBMS when Appwrite Cloud is not configured
+      if (!isAppwriteConfigured()) {
+        const { token, user: localUser } = await registerWithLocalMySQL(email, password, name);
+        const userObj: AppwriteUser = { ...localUser, authProvider: 'mysql-rdbms' };
+        setLocalAuthSession(token, userObj);
+        setUser(userObj);
+        return userObj;
+      }
+
       const newUser = await appwriteRegister(email, password, name);
       try {
         await appwriteLogin(email, password);

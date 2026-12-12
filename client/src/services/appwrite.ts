@@ -2,13 +2,16 @@ import { Client, Account, ID, AppwriteException } from 'appwrite';
 import type { AppwriteUser, AppwriteSession } from '../types/auth.js';
 
 // Read configuration from client environment variables
-const endpoint = import.meta.env.VITE_APPWRITE_ENDPOINT || 'https://fra.cloud.appwrite.io/v1';
-const projectId = import.meta.env.VITE_APPWRITE_PROJECT_ID || '';
+const endpoint = (import.meta.env.VITE_APPWRITE_ENDPOINT || 'https://fra.cloud.appwrite.io/v1').trim();
+const projectId = (import.meta.env.VITE_APPWRITE_PROJECT_ID || '').trim();
 
-// 1. Initialize Appwrite Client
+export const isAppwriteConfigured = (): boolean =>
+  Boolean(projectId && projectId !== 'your_appwrite_project_id');
+
+// 1. Initialize Appwrite Client (only when configured)
 export const client = new Client();
 
-if (endpoint && projectId) {
+if (endpoint && isAppwriteConfigured()) {
   client.setEndpoint(endpoint).setProject(projectId);
 }
 
@@ -92,6 +95,9 @@ export const logout = async (): Promise<void> => {
  * Retrieves the currently authenticated Appwrite user, or returns null if no session exists.
  */
 export const getCurrentUser = async (): Promise<AppwriteUser | null> => {
+  if (!isAppwriteConfigured()) {
+    return null;
+  }
   try {
     const user = await account.get();
     return user;
@@ -112,6 +118,9 @@ export const getCurrentUser = async (): Promise<AppwriteUser | null> => {
  * Preparation for later steps; does not send the token anywhere yet.
  */
 export const createJWT = async (): Promise<string | null> => {
+  if (!isAppwriteConfigured()) {
+    return null;
+  }
   try {
     const response = await account.createJWT();
     return response.jwt;

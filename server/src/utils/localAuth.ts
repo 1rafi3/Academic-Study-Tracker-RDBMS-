@@ -11,12 +11,24 @@ export class LocalAuthError extends Error {
   }
 }
 
+const DEFAULT_LOCAL_SECRET = 'academic-tracker-rdbms-local-secret-2026';
+
 const getTokenSecret = (): string => {
   return (
     process.env.AUTH_TOKEN_SECRET ||
     process.env.LEGACY_MIGRATION_SECRET ||
-    'academic-tracker-rdbms-local-secret-2026'
+    DEFAULT_LOCAL_SECRET
   );
+};
+
+export const warnIfWeakProductionSecret = (): void => {
+  if (process.env.NODE_ENV !== 'production') return;
+  const secret = (process.env.AUTH_TOKEN_SECRET || '').trim();
+  if (!secret || secret.startsWith('change_me') || secret === DEFAULT_LOCAL_SECRET || secret.length < 16) {
+    console.warn(
+      '⚠️ [Security] AUTH_TOKEN_SECRET is unset or weak in production. Configure a strong >=32-char AUTH_TOKEN_SECRET env var.'
+    );
+  }
 };
 
 const toBase64Url = (input: string | Buffer): string => {

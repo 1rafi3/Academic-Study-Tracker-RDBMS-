@@ -12,12 +12,26 @@ dotenv.config();
 
 import app from './app.js';
 import { connectDB } from './config/db.js';
+import { warnIfWeakProductionSecret } from './utils/localAuth.js';
+import { seedDemoDataIfEmpty } from './utils/demoSeed.js';
 
 const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {
+  warnIfWeakProductionSecret();
+
   // Attempt DB connection
   await connectDB();
+
+  // Optional one-time safe demo bootstrap for fresh Cloud MySQL environments
+  if (process.env.AUTO_SEED_DEMO === 'true') {
+    try {
+      const seedRes = await seedDemoDataIfEmpty();
+      console.log(seedRes.seeded ? `🌱 [DemoSeed] ${seedRes.reason}` : `ℹ️ [DemoSeed] ${seedRes.reason}`);
+    } catch (err) {
+      console.warn('⚠️ [DemoSeed] Skipped automatic seed:', err instanceof Error ? err.message : err);
+    }
+  }
 
   // Start Express listener
   app.listen(PORT, () => {

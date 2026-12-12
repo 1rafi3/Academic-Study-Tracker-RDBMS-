@@ -2,8 +2,12 @@ import { createJWT } from '../services/appwrite.js';
 import type { ApiResponse } from '../types/academic.js';
 import type { AppwriteUser } from '../types/auth.js';
 
-export const API_BASE = import.meta.env.VITE_API_URL
-  ? import.meta.env.VITE_API_URL.replace(/\/$/, '')
+const rawApiUrl = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+
+export const API_BASE = rawApiUrl
+  ? /^https?:\/\//i.test(rawApiUrl) && !rawApiUrl.endsWith('/api')
+    ? `${rawApiUrl}/api`
+    : rawApiUrl
   : '/api';
 
 const LOCAL_TOKEN_STORAGE_KEY = 'rdbms_local_auth_token';

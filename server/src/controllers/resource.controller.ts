@@ -22,7 +22,9 @@ import { formatStudyResource } from '../utils/serializers.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-export const UPLOAD_ROOT = path.resolve(__dirname, '../../uploads');
+export const UPLOAD_ROOT = process.env.UPLOAD_DIR
+  ? path.resolve(process.env.UPLOAD_DIR)
+  : path.resolve(__dirname, '../../uploads');
 export const MAX_LOCAL_FILE_SIZE = 25 * 1024 * 1024; // 25 MB per local file
 
 const ALLOWED_EXTENSIONS = new Set([
