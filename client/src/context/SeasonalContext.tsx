@@ -153,6 +153,17 @@ export const SeasonalProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     updatePreferences({ isMinimalMotion: !preferences.isMinimalMotion });
   }, [preferences.isMinimalMotion, updatePreferences]);
 
+  // Sync active season & motion preference to root attributes for lightweight CSS styling
+  useEffect(() => {
+    const root = document.documentElement;
+    root.setAttribute('data-season', preferences.isEnabled ? activeSeason.id : 'none');
+    if (preferences.isMinimalMotion) {
+      root.classList.add('seasonal-reduced-motion');
+    } else {
+      root.classList.remove('seasonal-reduced-motion');
+    }
+  }, [preferences.isEnabled, activeSeason.id, preferences.isMinimalMotion]);
+
   return (
     <SeasonalContext.Provider
       value={{

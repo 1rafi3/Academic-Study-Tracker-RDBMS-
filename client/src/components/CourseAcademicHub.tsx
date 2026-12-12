@@ -281,38 +281,41 @@ export const CourseAcademicHub: React.FC<CourseAcademicHubProps> = ({
             </div>
           </div>
 
-          {/* Sub-Tab 1: Course Overview */}
-          {activeSubTab === 'overview' && (
-            <CourseOverview
-              course={selectedCourse}
-              semester={activeSemester || undefined}
-              events={events}
-              assessmentStructure={assessmentStructure}
-              classInstances={classInstances}
-              onNavigateTab={setActiveSubTab}
-              onOpenCreateModal={() => setIsCreateEventModalOpen(true)}
-            />
-          )}
-
-          {/* Sub-Tab 2: Events Explorer */}
-          {activeSubTab === 'events' && (
-            <EventsExplorer
-              course={selectedCourse}
-              events={events}
-              isLoading={isEventsLoading}
-              onOpenCreateModal={() => setIsCreateEventModalOpen(true)}
-            />
-          )}
-
-          {/* Sub-Tab 3: Assessment Structure */}
-          {activeSubTab === 'assessment' && (
-            <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800">
-              <AssessmentStructure
-                courseId={selectedCourse._id}
-                courseName={selectedCourse.courseName}
+          {/* Animated Sub-Tab Content */}
+          <div key={activeSubTab} className="tab-view-enter">
+            {/* Sub-Tab 1: Course Overview */}
+            {activeSubTab === 'overview' && (
+              <CourseOverview
+                course={selectedCourse}
+                semester={activeSemester || undefined}
+                events={events}
+                assessmentStructure={assessmentStructure}
+                classInstances={classInstances}
+                onNavigateTab={setActiveSubTab}
+                onOpenCreateModal={() => setIsCreateEventModalOpen(true)}
               />
-            </div>
-          )}
+            )}
+
+            {/* Sub-Tab 2: Events Explorer */}
+            {activeSubTab === 'events' && (
+              <EventsExplorer
+                course={selectedCourse}
+                events={events}
+                isLoading={isEventsLoading}
+                onOpenCreateModal={() => setIsCreateEventModalOpen(true)}
+              />
+            )}
+
+            {/* Sub-Tab 3: Assessment Structure */}
+            {activeSubTab === 'assessment' && (
+              <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800">
+                <AssessmentStructure
+                  courseId={selectedCourse._id}
+                  courseName={selectedCourse.courseName}
+                />
+              </div>
+            )}
+          </div>
         </div>
       ) : null}
 

@@ -68,14 +68,14 @@ export const Navbar: React.FC<NavbarProps> = ({ setActiveTab, onToggleMobileSide
         <button
           type="button"
           onClick={toggleTheme}
-          className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 border border-slate-200 text-slate-700 dark:bg-slate-900/80 dark:hover:bg-slate-800/90 dark:border-slate-800 dark:text-slate-300 transition-colors cursor-pointer shadow-2xs"
+          className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 border border-slate-200 text-slate-700 dark:bg-slate-900/80 dark:hover:bg-slate-800/90 dark:border-slate-800 dark:text-slate-300 ui-tactile group cursor-pointer shadow-2xs"
           title={actualTheme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
           aria-label="Toggle color theme"
         >
           {actualTheme === 'dark' ? (
-            <Sun className="w-3.5 h-3.5 text-amber-400" />
+            <Sun className="w-3.5 h-3.5 text-amber-400 group-hover:rotate-45 transition-transform duration-200" />
           ) : (
-            <Moon className="w-3.5 h-3.5 text-indigo-600" />
+            <Moon className="w-3.5 h-3.5 text-indigo-600 group-hover:-rotate-12 transition-transform duration-200" />
           )}
         </button>
 

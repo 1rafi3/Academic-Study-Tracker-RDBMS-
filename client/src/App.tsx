@@ -91,13 +91,17 @@ function MainDashboard() {
         {/* Subtle Modern Tech Grid Pattern */}
         <div className="absolute inset-0 bg-grid-pattern mask-radial-faded" />
 
-        {/* Ambient atmospheric glow spots (active in dark mode; hidden in light mode to prevent screen glare & discoloration) */}
+        {/* Ambient atmospheric aura (pure radial gradients in dark mode — zero heavy CSS blur filters) */}
         <div
-          className="hidden dark:block absolute -top-40 left-1/2 -translate-x-1/2 w-[34rem] h-[34rem] bg-indigo-600/20 rounded-full blur-3xl animate-pulse"
-          style={{ animationDuration: '8s' }}
+          className="hidden dark:block absolute inset-0"
+          style={{
+            backgroundImage: [
+              'radial-gradient(46% 36% at 50% -4%, rgba(99, 102, 241, 0.16), transparent 72%)',
+              'radial-gradient(36% 32% at 76% 96%, rgba(139, 92, 246, 0.12), transparent 70%)',
+              'radial-gradient(30% 28% at 10% 36%, rgba(37, 99, 235, 0.09), transparent 70%)',
+            ].join(', '),
+          }}
         />
-        <div className="hidden dark:block absolute -bottom-40 right-1/4 w-96 h-96 bg-violet-600/15 rounded-full blur-3xl" />
-        <div className="hidden dark:block absolute top-1/3 left-10 w-72 h-72 bg-blue-600/10 rounded-full blur-3xl" />
       </div>
 
       <div className="w-full max-w-[1580px] relative z-10 flex flex-col space-y-4 print:max-w-full print:space-y-0 print:m-0 print:p-0">
@@ -118,9 +122,10 @@ function MainDashboard() {
             setIsMobileOpen={setIsMobileSidebarOpen}
           />
 
-          {/* Center Main Content Area */}
-          <div className="flex-1 min-w-0 w-full space-y-5">
-            {/* Tab 1: Main Academic Calendar & Dashboard */}
+          {/* Center Main Content Area (keyed tab cross-rise transition — GPU transform + opacity only) */}
+          <div className="flex-1 min-w-0 w-full">
+            <div key={activeTab} className="tab-view-enter space-y-5">
+              {/* Tab 1: Main Academic Calendar & Dashboard */}
             {activeTab === 'calendar' && (
               <main className="space-y-5">
                 <CalendarDashboard
@@ -246,11 +251,12 @@ function MainDashboard() {
                 </section>
 
                 {/* Section 3: Schedules */}
-                <section className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800">
-                  <ScheduleManager selectedCourseId={selectedCourseId} />
-                </section>
-              </main>
-            )}
+                  <section className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800">
+                    <ScheduleManager selectedCourseId={selectedCourseId} />
+                  </section>
+                </main>
+              )}
+            </div>
           </div>
         </div>
 

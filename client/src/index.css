@@ -80,32 +80,48 @@
 
   /* 1. All Slate Card & Container Backgrounds in Light Mode */
   [data-theme="light"] .bg-slate-900,
+  [data-theme="light"] .bg-slate-900\/95,
   [data-theme="light"] .bg-slate-900\/90,
+  [data-theme="light"] .bg-slate-900\/85,
   [data-theme="light"] .bg-slate-900\/80,
+  [data-theme="light"] .bg-slate-900\/75,
   [data-theme="light"] .bg-slate-900\/70,
+  [data-theme="light"] .bg-slate-900\/65,
   [data-theme="light"] .bg-slate-900\/60,
+  [data-theme="light"] .bg-slate-900\/55,
   [data-theme="light"] .bg-slate-900\/50,
   [data-theme="light"] .bg-slate-900\/40,
   [data-theme="light"] .bg-slate-900\/30,
   [data-theme="light"] .bg-slate-900\/20,
   .light .bg-slate-900,
+  .light .bg-slate-900\/95,
   .light .bg-slate-900\/90,
+  .light .bg-slate-900\/85,
   .light .bg-slate-900\/80,
+  .light .bg-slate-900\/75,
   .light .bg-slate-900\/70,
+  .light .bg-slate-900\/65,
   .light .bg-slate-900\/60,
+  .light .bg-slate-900\/55,
   .light .bg-slate-900\/50 {
     background-color: #ffffff !important;
     color: #1e293b !important;
   }
 
   [data-theme="light"] .bg-slate-950,
+  [data-theme="light"] .bg-slate-950\/95,
   [data-theme="light"] .bg-slate-950\/90,
+  [data-theme="light"] .bg-slate-950\/85,
   [data-theme="light"] .bg-slate-950\/80,
+  [data-theme="light"] .bg-slate-950\/75,
   [data-theme="light"] .bg-slate-950\/70,
+  [data-theme="light"] .bg-slate-950\/65,
   [data-theme="light"] .bg-slate-950\/60,
   [data-theme="light"] .bg-slate-950\/50,
   [data-theme="light"] .bg-slate-950\/40,
   .light .bg-slate-950,
+  .light .bg-slate-950\/90,
+  .light .bg-slate-950\/85,
   .light .bg-slate-950\/80,
   .light .bg-slate-950\/70,
   .light .bg-slate-950\/60,
@@ -126,10 +142,12 @@
   [data-theme="light"] .bg-slate-800,
   [data-theme="light"] .bg-slate-800\/80,
   [data-theme="light"] .bg-slate-800\/60,
+  [data-theme="light"] .bg-slate-800\/50,
   [data-theme="light"] .bg-slate-800\/40,
   [data-theme="light"] .bg-slate-700,
   .light .bg-slate-800,
   .light .bg-slate-800\/80,
+  .light .bg-slate-800\/50,
   .light .bg-slate-700 {
     background-color: #f1f5f9 !important;
     color: #1e293b !important;
@@ -327,7 +345,9 @@
   }
 
   [data-theme="light"] .text-slate-300,
-  .light .text-slate-300 {
+  [data-theme="light"] .text-slate-300\/90,
+  .light .text-slate-300,
+  .light .text-slate-300\/90 {
     color: #334155 !important;
   }
 
@@ -522,25 +542,25 @@
 }
 
 .glass-panel {
-  background: rgba(15, 23, 42, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.36);
 }
 
 [data-theme="light"] .glass-panel {
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   border: 1px solid rgba(15, 23, 42, 0.08);
   box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
 }
 
 .glass-card {
-  background: linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.85) 100%);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.78) 0%, rgba(15, 23, 42, 0.9) 100%);
   border: 1px solid rgba(255, 255, 255, 0.07);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 [data-theme="light"] .glass-card {
@@ -731,7 +751,9 @@
   --bento-glow: rgba(139, 92, 246, 0.15);
 }
 
+[data-theme="light"] [data-ui-theme="bento-glass"],
 [data-ui-theme="bento-glass"][data-theme="light"],
+.light [data-ui-theme="bento-glass"],
 [data-ui-theme="bento-glass"].light {
   --bento-bg: rgba(255, 255, 255, 0.94);
   --bento-border: rgba(15, 23, 42, 0.08);
@@ -744,19 +766,21 @@
   background-attachment: fixed;
 }
 
-/* Polished Bento Card with frosted glass & smooth hover */
+/* Polished Bento Card with lightweight surface & crisp hover */
 .bento-card {
-  background: var(--bento-bg, rgba(15, 23, 42, 0.7));
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: var(--bento-bg, rgba(15, 23, 42, 0.82));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--bento-border, rgba(255, 255, 255, 0.08));
   border-radius: 1.25rem;
   box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.35);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 [data-theme="light"] .bento-card,
 .light .bento-card {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   box-shadow: 0 4px 18px -4px rgba(15, 23, 42, 0.05);
 }
 
@@ -810,7 +834,9 @@
   --minimal-border: #1e293b;
 }
 
+[data-theme="light"] [data-ui-theme="minimalist"],
 [data-ui-theme="minimalist"][data-theme="light"],
+.light [data-ui-theme="minimalist"],
 [data-ui-theme="minimalist"].light {
   --minimal-bg: #f0f2f7;
   --minimal-card-bg: #ffffff;
@@ -831,7 +857,96 @@
 }
 
 /* ============================================================ */
-/* Bangladesh Six Seasons: Ambient Visual Keyframes & Atmosphere */
+/* UI Motion Micro-Interactions (GPU-Composited & Lightweight)  */
+/* ============================================================ */
+
+@keyframes tab-view-rise {
+  0% {
+    opacity: 0.35;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.tab-view-enter {
+  animation: tab-view-rise 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes day-inspector-fade {
+  0% {
+    opacity: 0.55;
+    transform: translate3d(0, 4px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.day-inspector-enter {
+  animation: day-inspector-fade 0.14s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ui-tactile {
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s ease, border-color 0.15s ease;
+}
+.ui-tactile:active {
+  transform: scale(0.975);
+}
+
+/* ============================================================ */
+/* Seasonal UI Frost & Surface Accents (Zero Extra JS Loop)    */
+/* ============================================================ */
+
+/* Winter (শীত): Crisp icy top hairline glint & frosty rim */
+[data-season="sheet"] .glass-panel,
+[data-season="sheet"] .bento-card {
+  border-top-color: rgba(186, 230, 253, 0.30) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(224, 242, 254, 0.22),
+    0 8px 28px -8px rgba(14, 165, 233, 0.16);
+}
+
+[data-season="sheet"][data-theme="light"] .glass-panel,
+[data-season="sheet"][data-theme="light"] .bento-card,
+[data-season="sheet"].light .glass-panel,
+[data-season="sheet"].light .bento-card {
+  border-top-color: rgba(56, 189, 248, 0.38) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(224, 242, 254, 0.85),
+    0 6px 20px -4px rgba(14, 165, 233, 0.08) !important;
+}
+
+[data-season="barsha"] .glass-panel,
+[data-season="barsha"] .bento-card {
+  border-top-color: rgba(52, 211, 153, 0.24) !important;
+}
+
+[data-season="basanta"] .glass-panel,
+[data-season="basanta"] .bento-card {
+  border-top-color: rgba(251, 113, 133, 0.24) !important;
+}
+
+[data-season="grishma"] .glass-panel,
+[data-season="grishma"] .bento-card {
+  border-top-color: rgba(251, 191, 36, 0.24) !important;
+}
+
+[data-season="sharat"] .glass-panel,
+[data-season="sharat"] .bento-card {
+  border-top-color: rgba(125, 211, 252, 0.28) !important;
+}
+
+[data-season="hemanta"] .glass-panel,
+[data-season="hemanta"] .bento-card {
+  border-top-color: rgba(245, 158, 11, 0.24) !important;
+}
+
+/* ============================================================ */
+/* Bangladesh Six Seasons: Lightweight Edge Atmosphere Keyframes */
 /* ============================================================ */
 
 /* Tab Inactive Optimization: Pauses all animations automatically */
@@ -846,161 +961,55 @@
   display: none !important;
 }
 
-/* 1. Sheet (শীত / Winter Snowfall - Visible Falling Snowflakes) */
-@keyframes seasonal-snow-fall {
-  0% {
-    transform: translate3d(0, -40px, 0) rotate(0deg);
-    opacity: 0;
+@media (prefers-reduced-motion: reduce) {
+  .tab-view-enter,
+  .day-inspector-enter {
+    animation: none !important;
   }
-  10% {
-    opacity: 0.95;
+  .seasonal-animated-element {
+    animation: none !important;
+  }
+}
+
+/* Winter (শীত): Slow drifting morning dawn mist */
+@keyframes winter-fog-drift {
+  0%, 100% {
+    transform: translate3d(-4%, 0, 0);
   }
   50% {
-    transform: translate3d(35px, 50vh, 0) rotate(180deg);
-  }
-  90% {
-    opacity: 0.95;
-  }
-  100% {
-    transform: translate3d(-25px, 108vh, 0) rotate(360deg);
-    opacity: 0;
+    transform: translate3d(4%, -4px, 0);
   }
 }
 
-.animate-seasonal-snow {
-  animation: seasonal-snow-fall linear infinite;
-  will-change: transform, opacity;
-}
-
-/* 2. Barsha (বর্ষা / Monsoon Rainfall - Dynamic Slanted Rain Streaks) */
-@keyframes seasonal-rain-fall {
-  0% {
-    transform: translate3d(-40px, -90px, 0);
-    opacity: 0;
-  }
-  10% {
-    opacity: 0.85;
-  }
-  85% {
-    opacity: 0.85;
-  }
-  100% {
-    transform: translate3d(70px, 108vh, 0);
-    opacity: 0;
-  }
-}
-
-.animate-seasonal-rain {
-  animation: seasonal-rain-fall linear infinite;
-  will-change: transform, opacity;
-}
-
-/* Distant Soft Monsoon Lightning Atmosphere */
-@keyframes seasonal-lightning-pulse {
-  0%, 93%, 97%, 100% {
-    opacity: 0;
-  }
-  94% {
-    opacity: 0.22;
-  }
-  96% {
-    opacity: 0.35;
-  }
-}
-
-.animate-seasonal-lightning {
-  animation: seasonal-lightning-pulse 20s ease-in-out infinite;
-}
-
-/* 3. Basanta (বসন্ত / Spring Blossoms - Fluttering Colorful Petals) */
-@keyframes seasonal-petal-tumble {
-  0% {
-    transform: translate3d(0, -40px, 0) rotate(0deg) rotateY(0deg);
-    opacity: 0;
-  }
-  10% {
-    opacity: 0.92;
-  }
-  50% {
-    transform: translate3d(65px, 50vh, 0) rotate(180deg) rotateY(120deg);
-  }
-  90% {
-    opacity: 0.92;
-  }
-  100% {
-    transform: translate3d(130px, 108vh, 0) rotate(360deg) rotateY(240deg);
-    opacity: 0;
-  }
-}
-
-.animate-seasonal-petal {
-  animation: seasonal-petal-tumble ease-in-out infinite;
-  will-change: transform, opacity;
-}
-
-/* 4. Grishma (গ্রীষ্ম / Summer - Golden Sunrays & Solar Shimmer) */
-@keyframes seasonal-sun-rays-spin {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-.animate-seasonal-sun-spin {
-  animation: seasonal-sun-rays-spin 50s linear infinite;
+.animate-winter-fog {
+  animation: winter-fog-drift 26s ease-in-out infinite;
   will-change: transform;
 }
 
-@keyframes seasonal-sun-pulse {
+/* Summer (গ্রীষ্ম): Subtle volumetric sunbeam breath */
+@keyframes seasonal-sun-breathe {
   0%, 100% {
-    opacity: 0.35;
+    opacity: 0.72;
     transform: scale(1);
   }
   50% {
-    opacity: 0.7;
-    transform: scale(1.15);
+    opacity: 1;
+    transform: scale(1.03);
   }
 }
 
-.animate-seasonal-sun {
-  animation: seasonal-sun-pulse 8s ease-in-out infinite;
+.animate-seasonal-sun-breathe {
+  animation: seasonal-sun-breathe 10s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
-/* 5. Sharat (শরৎ / Autumn - Kash Flower Fluff & Azure Clouds) */
-@keyframes seasonal-kash-drift {
-  0% {
-    transform: translate3d(-60px, 15vh, 0) rotate(0deg);
-    opacity: 0;
-  }
-  15% {
-    opacity: 0.9;
-  }
-  50% {
-    transform: translate3d(50vw, 50vh, 0) rotate(45deg);
-  }
-  85% {
-    opacity: 0.9;
-  }
-  100% {
-    transform: translate3d(108vw, 92vh, 0) rotate(90deg);
-    opacity: 0;
-  }
-}
-
-.animate-seasonal-kash-seed {
-  animation: seasonal-kash-drift linear infinite;
-  will-change: transform, opacity;
-}
-
+/* Autumn (শরৎ): Slow sky cloud glide & gentle Kash flower sway */
 @keyframes seasonal-cloud-slide {
   0% {
-    transform: translateX(-400px);
+    transform: translate3d(-340px, 0, 0);
   }
   100% {
-    transform: translateX(110vw);
+    transform: translate3d(110vw, 0, 0);
   }
 }
 
@@ -1011,64 +1020,16 @@
 
 @keyframes seasonal-kash-sway {
   0%, 100% {
-    transform: rotate(0deg);
+    transform: rotate(-1.5deg);
   }
   50% {
-    transform: rotate(6deg) scaleX(1.03);
+    transform: rotate(3.5deg);
   }
 }
 
 .animate-kash-sway {
-  animation: seasonal-kash-sway 6s ease-in-out infinite;
+  animation: seasonal-kash-sway 7s ease-in-out infinite;
   transform-origin: bottom center;
-}
-
-/* 6. Hemanta (হেমন্ত / Late Autumn - Golden Leaves & Harvest Grain) */
-@keyframes seasonal-leaf-drift {
-  0% {
-    transform: translate3d(0, -40px, 0) rotate(0deg);
-    opacity: 0;
-  }
-  10% {
-    opacity: 0.9;
-  }
-  50% {
-    transform: translate3d(-40px, 50vh, 0) rotate(-60deg);
-  }
-  90% {
-    opacity: 0.9;
-  }
-  100% {
-    transform: translate3d(50px, 108vh, 0) rotate(140deg);
-    opacity: 0;
-  }
-}
-
-.animate-seasonal-leaf {
-  animation: seasonal-leaf-drift ease-in-out infinite;
-  will-change: transform, opacity;
-}
-
-@keyframes seasonal-pollen-rise {
-  0% {
-    transform: translate3d(0, 108vh, 0);
-    opacity: 0;
-  }
-  15% {
-    opacity: 0.8;
-  }
-  85% {
-    opacity: 0.8;
-  }
-  100% {
-    transform: translate3d(80px, -40px, 0);
-    opacity: 0;
-  }
-}
-
-.animate-seasonal-pollen {
-  animation: seasonal-pollen-rise ease-in-out infinite;
-  will-change: transform, opacity;
 }
 
 

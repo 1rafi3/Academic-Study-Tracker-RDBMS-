@@ -25,6 +25,7 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { getCourseShortName } from '../../utils/courseUtils.js';
+import { BangladeshFlagIcon } from '../icons/BangladeshFlagIcon.js';
 
 interface BentoAnalyticsProps {
   semesters: ISemester[];
@@ -407,7 +408,7 @@ export const BentoAttendanceAnalyticsView: React.FC<BentoAnalyticsProps> = ({
 
           <div className="bento-card p-3 flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg bg-amber-950/60 border border-amber-800/50 flex items-center justify-center text-amber-300">
-              <span className="text-xs">🇧🇩</span>
+              <BangladeshFlagIcon className="w-4 h-3" title="Bangladesh Public Holidays" />
             </div>
             <div>
               <div className="text-sm font-extrabold text-slate-100 font-mono">

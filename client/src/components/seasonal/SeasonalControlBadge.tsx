@@ -28,7 +28,7 @@ export const SeasonalControlBadge: React.FC = () => {
       case 'hemanta':
         return <Wheat className="w-3.5 h-3.5 text-amber-500" />;
       case 'sheet':
-        return <Snowflake className="w-3.5 h-3.5 text-cyan-300 dark:text-cyan-200" />;
+        return <Snowflake className="w-3.5 h-3.5 text-sky-600 dark:text-cyan-200" />;
       case 'basanta':
         return <Flower2 className="w-3.5 h-3.5 text-rose-500" />;
       default:
@@ -43,7 +43,7 @@ export const SeasonalControlBadge: React.FC = () => {
       <button
         type="button"
         onClick={() => setIsModalOpen(true)}
-        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg sm:rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200/80 border border-slate-200 text-slate-700 dark:bg-slate-900/80 dark:hover:bg-slate-800/90 dark:border-slate-800 dark:text-slate-200 transition-colors cursor-pointer shadow-2xs group"
+        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg sm:rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200/80 border border-slate-200 text-slate-700 dark:bg-slate-900/80 dark:hover:bg-slate-800/90 dark:border-slate-800 dark:text-slate-200 ui-tactile cursor-pointer shadow-2xs group"
         title={`Bangladesh Season: ${activeSeason.nameBangla} (${activeSeason.nameEnglish}) ${
           !isEnabled ? '• Disabled' : isManual ? '• Manual' : '• Auto'
         }`}
@@ -55,13 +55,13 @@ export const SeasonalControlBadge: React.FC = () => {
         <span className="hidden sm:inline-block font-semibold">
           {activeSeason.nameBangla}
         </span>
-        <span className="hidden lg:inline-block text-[11px] text-slate-400">
+        <span className="hidden lg:inline-block text-[11px] text-slate-500 dark:text-slate-400">
           ({activeSeason.nameEnglish})
         </span>
         {isManual && (
           <span className="w-1.5 h-1.5 rounded-full bg-amber-400" title="Manual preview active" />
         )}
-        <ChevronDown className="w-3 h-3 text-slate-400 group-hover:text-slate-200 transition" />
+        <ChevronDown className="w-3 h-3 text-slate-500 dark:text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-200 transition-colors" />
       </button>
 
       <SeasonalSettingsModal

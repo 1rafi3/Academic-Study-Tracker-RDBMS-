@@ -8,10 +8,17 @@ export const AuthScreen: React.FC = () => {
 
   return (
     <div className="min-h-screen w-full bg-slate-950 text-slate-100 flex flex-col justify-center items-center p-4 relative overflow-hidden">
-      {/* Dynamic ambient gradients */}
-      <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[34rem] h-[34rem] bg-indigo-600/20 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-40 right-1/4 w-96 h-96 bg-purple-600/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-1/3 left-10 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
+      {/* Dynamic ambient gradients (pure radial-gradient, zero blur shader lag) */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage: [
+            'radial-gradient(46% 36% at 50% -4%, rgba(99, 102, 241, 0.2), transparent 72%)',
+            'radial-gradient(36% 32% at 76% 96%, rgba(147, 51, 234, 0.14), transparent 70%)',
+            'radial-gradient(32% 30% at 12% 36%, rgba(37, 99, 235, 0.1), transparent 70%)',
+          ].join(', '),
+        }}
+      />
 
       {/* Brand Header */}
       <div className="relative z-10 flex flex-col items-center mb-6 text-center space-y-2">

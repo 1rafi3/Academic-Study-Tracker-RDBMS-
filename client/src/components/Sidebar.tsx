@@ -70,7 +70,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       case 'hemanta':
         return <Wheat className="w-3.5 h-3.5 text-amber-500" />;
       case 'sheet':
-        return <Snowflake className="w-3.5 h-3.5 text-cyan-300 dark:text-cyan-200" />;
+        return <Snowflake className="w-3.5 h-3.5 text-sky-600 dark:text-cyan-200" />;
       case 'basanta':
         return <Flower2 className="w-3.5 h-3.5 text-rose-500" />;
       default:
@@ -104,7 +104,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 id={`sidebar-tab-${tab.id}-btn`}
                 type="button"
                 onClick={() => handleTabClick(tab.id as TabType)}
-                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all duration-150 cursor-pointer ${
+                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold ui-tactile group cursor-pointer ${
                   isActive
                     ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-500/25'
                     : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100/80 dark:hover:bg-slate-800/60'
@@ -112,10 +112,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <Icon
-                    className={`w-4 h-4 shrink-0 transition-transform ${
+                    className={`w-4 h-4 shrink-0 transition-transform duration-150 ${
                       isActive
-                        ? 'text-white'
-                        : 'text-slate-500 dark:text-slate-400 group-hover:text-indigo-400'
+                        ? 'text-white scale-105'
+                        : 'text-slate-500 dark:text-slate-400 group-hover:text-indigo-400 group-hover:translate-x-0.5'
                     }`}
                   />
                   <span className="truncate">{tab.label}</span>

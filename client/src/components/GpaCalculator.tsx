@@ -17,6 +17,7 @@ import {
   Info,
 } from 'lucide-react';
 import { useToast } from '../context/ToastContext.js';
+import { BangladeshFlagIcon } from './icons/BangladeshFlagIcon.js';
 
 interface Props {
   selectedSemesterId: string | null;
@@ -437,7 +438,10 @@ export const GpaCalculator: React.FC<Props> = ({
               }`}
               title="Bangladesh UGC Standard 4.0 Scale (A+=4.0, A=3.75, A-=3.5, B+=3.25...)"
             >
-              🇧🇩 BD UGC 4.0
+              <span className="inline-flex items-center gap-1.5">
+                <BangladeshFlagIcon className="w-3.5 h-2.5" title="Bangladesh UGC Scale" />
+                BD UGC 4.0
+              </span>
             </button>
             <button
               type="button"

@@ -66,7 +66,7 @@ export const SeasonalSettingsModal: React.FC<SeasonalSettingsModalProps> = ({ is
       case 'hemanta':
         return <Wheat className={`${className} text-amber-600`} />;
       case 'sheet':
-        return <Snowflake className={`${className} text-cyan-300 dark:text-cyan-200`} />;
+        return <Snowflake className={`${className} text-sky-600 dark:text-cyan-200`} />;
       case 'basanta':
         return <Flower2 className={`${className} text-rose-500`} />;
       default:
@@ -78,9 +78,9 @@ export const SeasonalSettingsModal: React.FC<SeasonalSettingsModalProps> = ({ is
 
   const modalContent = (
     <div className="fixed inset-0 z-[120] flex items-center justify-center p-3 sm:p-5 overflow-y-auto overscroll-contain animate-in fade-in duration-200">
-      {/* Backdrop with lighter tint so falling particles remain visible */}
+      {/* Backdrop with gentle translucent tint so falling particles remain subtly visible in both themes */}
       <div
-        className="fixed inset-0 bg-slate-950/50 backdrop-blur-xs transition-opacity"
+        className="fixed inset-0 bg-black/40 dark:bg-slate-950/60 backdrop-blur-xs transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -122,16 +122,16 @@ export const SeasonalSettingsModal: React.FC<SeasonalSettingsModalProps> = ({ is
         {/* Master Switches & Current Status */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {/* 1. Master Enable / Disable */}
-          <div className="p-3.5 rounded-xl bg-slate-800/50 border border-slate-800 flex items-center justify-between">
+          <div className="p-3.5 rounded-xl bg-slate-100/90 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
             <div className="space-y-0.5">
-              <span className="text-xs font-semibold text-slate-200">Ambient Effects</span>
-              <p className="text-[11px] text-slate-400">Toggle seasonal visual layers</p>
+              <span className="text-xs font-semibold text-slate-900 dark:text-slate-200">Ambient Effects</span>
+              <p className="text-[11px] text-slate-600 dark:text-slate-400">Toggle seasonal visual layers</p>
             </div>
             <button
               type="button"
               onClick={toggleEnabled}
               className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden ${
-                isEnabled ? 'bg-indigo-600' : 'bg-slate-700'
+                isEnabled ? 'bg-indigo-600' : 'bg-slate-300 dark:bg-slate-700'
               }`}
               role="switch"
               aria-checked={isEnabled}
@@ -146,16 +146,16 @@ export const SeasonalSettingsModal: React.FC<SeasonalSettingsModalProps> = ({ is
           </div>
 
           {/* 2. Minimal Animation Mode */}
-          <div className="p-3.5 rounded-xl bg-slate-800/50 border border-slate-800 flex items-center justify-between">
+          <div className="p-3.5 rounded-xl bg-slate-100/90 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
             <div className="space-y-0.5">
-              <span className="text-xs font-semibold text-slate-200">Minimal Motion</span>
-              <p className="text-[11px] text-slate-400">Gradients only, no particles</p>
+              <span className="text-xs font-semibold text-slate-900 dark:text-slate-200">Minimal Motion</span>
+              <p className="text-[11px] text-slate-600 dark:text-slate-400">Gradients only, no particles</p>
             </div>
             <button
               type="button"
               onClick={toggleMinimalMotion}
               className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden ${
-                isMinimalMotion ? 'bg-indigo-600' : 'bg-slate-700'
+                isMinimalMotion ? 'bg-indigo-600' : 'bg-slate-300 dark:bg-slate-700'
               }`}
               role="switch"
               aria-checked={isMinimalMotion}
@@ -171,21 +171,21 @@ export const SeasonalSettingsModal: React.FC<SeasonalSettingsModalProps> = ({ is
         </div>
 
         {/* Current Status Banner */}
-        <div className="p-3.5 rounded-xl bg-gradient-to-r from-slate-900 to-indigo-950/40 border border-indigo-500/25 flex flex-wrap items-center justify-between gap-3">
+        <div className="p-3.5 rounded-xl bg-gradient-to-r from-indigo-50/90 via-white to-sky-50/90 dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950/40 border border-indigo-200 dark:border-indigo-500/25 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-slate-800/90 border border-white/10 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-white/10 flex items-center justify-center shrink-0 shadow-2xs">
               {getSeasonIcon(activeSeason.id, 'w-5 h-5')}
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-sm font-bold text-slate-100">
+                <span className="text-sm font-bold text-slate-900 dark:text-slate-100">
                   {activeSeason.nameBangla} ({activeSeason.nameEnglish})
                 </span>
                 <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${activeSeason.theme.badgeBg} ${activeSeason.theme.badgeBorder} ${activeSeason.theme.badgeText}`}>
                   {isAutoActive ? 'Auto: Live in BD' : 'Manual Preview'}
                 </span>
               </div>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-600 dark:text-slate-400">
                 {activeSeason.bengaliMonthsBangla} &bull; {activeSeason.gregorianMonths}
               </p>
             </div>
@@ -230,10 +230,10 @@ export const SeasonalSettingsModal: React.FC<SeasonalSettingsModalProps> = ({ is
                     previewSeason(seasonId, true);
                     showToast(`Season atmosphere activated: ${season.nameBangla} (${season.nameEnglish})`, 'success');
                   }}
-                  className={`p-3 rounded-xl border transition-all duration-200 cursor-pointer flex items-center justify-between gap-2.5 text-left group ${
+                  className={`p-3 rounded-xl border ui-tactile cursor-pointer flex items-center justify-between gap-2.5 text-left group ${
                     isSelected
-                      ? 'bg-slate-800/90 border-indigo-500 shadow-md shadow-indigo-500/10 ring-1 ring-indigo-500/40'
-                      : 'bg-slate-900/60 hover:bg-slate-800/70 border-slate-800 hover:border-slate-700'
+                      ? 'bg-indigo-50/90 dark:bg-slate-800/90 border-indigo-500 shadow-md shadow-indigo-500/10 ring-1 ring-indigo-500/40'
+                      : 'bg-slate-50/80 hover:bg-slate-100 dark:bg-slate-900/60 dark:hover:bg-slate-800/70 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
